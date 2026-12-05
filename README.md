@@ -38,3 +38,8 @@ add a pinpoint if needed, and click Insert.
 
 ## Moving existing data
 Use Back Up on the old site, then Back Up > Restore on the new one.
+
+## PDFs, highlights and comments
+Run `setup-pdfs.sql` once in Supabase (SQL Editor > New query > paste > Run). It creates private storage
+for your PDFs (50 MB per file) and lets LexCitr save highlights. Attach a PDF when creating or editing a
+citation, or with the paperclip on a citation card, then click **Source** to open it.

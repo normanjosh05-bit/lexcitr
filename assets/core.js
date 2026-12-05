@@ -1,6 +1,6 @@
 'use strict';
 /* ---------- helpers ---------- */
-const ICONS={plus:'M12 5v14M5 12h14',back:'M19 12H5M12 19l-7-7 7-7',copy:'M9 9h11v11H9zM5 15H4V4h11v1',check:'M20 6L9 17l-5-5',trash:'M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6',edit:'M12 20h9M16.5 3.5l4 4L8 20H4v-4z',lib:'M4 4v16M9 4v16M14 5l5 15',search:'M11 19a8 8 0 100-16 8 8 0 000 16zM21 21l-4.3-4.3',file:'M14 2H6v20h12V8zM14 2v6h6M8 13h8M8 17h8',menu:'M4 6h16M4 12h16M4 18h16',x:'M18 6L6 18M6 6l12 12',gear:'M12 15a3 3 0 100-6 3 3 0 000 6zM19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-2.9 1.2V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-2.9-1.2l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00-1.2-2.9H3a2 2 0 110-4h.1a1.7 1.7 0 001.2-2.9l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 002.9-1.2V3a2 2 0 114 0v.1a1.7 1.7 0 002.9 1.2l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 001.2 2.9h.1a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z',grip:'M9 5h.01M9 12h.01M9 19h.01M15 5h.01M15 12h.01M15 19h.01',split:'M6 3v18M18 3v18M6 12h12',import:'M12 3v12M7 10l5 5 5-5M4 21h16',export:'M12 15V3M7 8l5-5 5 5M4 21h16',down:'M6 9l6 6 6-6',up:'M18 15l-6-6-6 6',eye:'M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8zM12 15a3 3 0 100-6 3 3 0 000 6z',save:'M5 3h11l5 5v13H3V3zM7 3v6h8M7 21v-8h10v8',folder:'M3 6h6l2 3h10v11H3z',move:'M5 9l-3 3 3 3M9 5l3-3 3 3M15 19l-3 3-3-3M19 9l3 3-3 3M2 12h20M12 2v20',book:'M4 19V5a2 2 0 012-2h14v16H6a2 2 0 00-2 2 2 2 0 002 2h14v-4',layers:'M12 2L2 7l10 5 10-5zM2 17l10 5 10-5M2 12l10 5 10-5'};
+const ICONS={plus:'M12 5v14M5 12h14',back:'M19 12H5M12 19l-7-7 7-7',copy:'M9 9h11v11H9zM5 15H4V4h11v1',check:'M20 6L9 17l-5-5',trash:'M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6',edit:'M12 20h9M16.5 3.5l4 4L8 20H4v-4z',lib:'M4 4v16M9 4v16M14 5l5 15',search:'M11 19a8 8 0 100-16 8 8 0 000 16zM21 21l-4.3-4.3',file:'M14 2H6v20h12V8zM14 2v6h6M8 13h8M8 17h8',menu:'M4 6h16M4 12h16M4 18h16',x:'M18 6L6 18M6 6l12 12',gear:'M12 15a3 3 0 100-6 3 3 0 000 6zM19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-2.9 1.2V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-2.9-1.2l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00-1.2-2.9H3a2 2 0 110-4h.1a1.7 1.7 0 001.2-2.9l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 002.9-1.2V3a2 2 0 114 0v.1a1.7 1.7 0 002.9 1.2l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 001.2 2.9h.1a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z',grip:'M9 5h.01M9 12h.01M9 19h.01M15 5h.01M15 12h.01M15 19h.01',split:'M6 3v18M18 3v18M6 12h12',import:'M12 3v12M7 10l5 5 5-5M4 21h16',export:'M12 15V3M7 8l5-5 5 5M4 21h16',down:'M6 9l6 6 6-6',up:'M18 15l-6-6-6 6',eye:'M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8zM12 15a3 3 0 100-6 3 3 0 000 6z',save:'M5 3h11l5 5v13H3V3zM7 3v6h8M7 21v-8h10v8',folder:'M3 6h6l2 3h10v11H3z',move:'M5 9l-3 3 3 3M9 5l3-3 3 3M15 19l-3 3-3-3M19 9l3 3-3 3M2 12h20M12 2v20',book:'M4 19V5a2 2 0 012-2h14v16H6a2 2 0 00-2 2 2 2 0 002 2h14v-4',layers:'M12 2L2 7l10 5 10-5zM2 17l10 5 10-5M2 12l10 5 10-5',clip:'M21.4 11.1l-9.2 9.2a6 6 0 01-8.5-8.5l9.2-9.2a4 4 0 015.7 5.7l-9.2 9.2a2 2 0 01-2.8-2.8l8.5-8.5'};
 const icon=n=>{const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('class','i');s.setAttribute('aria-hidden','true');const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',ICONS[n]);s.append(p);return s};
 function h(t,p,...c){const e=document.createElement(t);for(const k in p||{}){const v=p[k];if(v==null||v===false)continue;if(k.startsWith('on'))e.addEventListener(k.slice(2),v);else if(k==='class')e.className=v;else if(k==='html')e.innerHTML=v;else if(k in e&&k!=='list'&&k!=='style')e[k]=v;else e.setAttribute(k,v===true?'':v)}
  for(const x of c.flat(9)){if(x==null||x===false)continue;e.append(x)}return e}
@@ -18,14 +18,23 @@ async function copyRich(html,text){
  try{await navigator.clipboard.writeText(text);return true}catch(e){toast('Copying was refused here. Select the text and copy it by hand.',1);return false}
 }
 /* ---------- data store: one row per record in Supabase, private to each account ---------- */
-const sb=supabase.createClient(LEXCITR_CONFIG.SUPABASE_URL,LEXCITR_CONFIG.SUPABASE_KEY);
-const KINDS=['style','type','citation','library','pinpoint','document'];
-const S={style:[],type:[],citation:[],library:[],pinpoint:[],document:[]};
+/* login is kept in localStorage when "Stay logged in" is ticked, otherwise only for this tab or panel session */
+const memStore={};
+const stored=(area,fn,dflt)=>{try{return fn(window[area])}catch(e){return dflt}};
+const staySignedIn=()=>stored('localStorage',s=>s.getItem('lexcitrStay'),null)!=='no';
+const setStaySignedIn=v=>stored('localStorage',s=>s.setItem('lexcitrStay',v?'yes':'no'));
+const authStorage={
+ getItem:k=>{const l=stored('localStorage',s=>s.getItem(k),null);if(l!=null)return l;const v=stored('sessionStorage',s=>s.getItem(k),null);return v!=null?v:(k in memStore?memStore[k]:null)},
+ setItem:(k,v)=>{const area=staySignedIn()?'localStorage':'sessionStorage',other=area==='localStorage'?'sessionStorage':'localStorage';stored(other,s=>s.removeItem(k));const ok=stored(area,s=>{s.setItem(k,v);return true},false);if(ok)delete memStore[k];else memStore[k]=v},
+ removeItem:k=>{stored('localStorage',s=>s.removeItem(k));stored('sessionStorage',s=>s.removeItem(k));delete memStore[k]}};
+const sb=supabase.createClient(LEXCITR_CONFIG.SUPABASE_URL,LEXCITR_CONFIG.SUPABASE_KEY,{auth:{storage:authStorage,persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
+const KINDS=['style','type','citation','library','pinpoint','document','highlight'];
+const S={style:[],type:[],citation:[],library:[],pinpoint:[],document:[],highlight:[]};
 let storeMode='loading',storeNote='',currentUser=null;
 const sortAll=()=>{KINDS.forEach(k=>S[k].sort((a,b)=>String(a.created_date).localeCompare(String(b.created_date))));S.citation.reverse()};
 const safeId=s=>String(s).replace(/[^A-Za-z0-9_\-]/g,'-').slice(0,120);
 async function getUser(){const{data}=await sb.auth.getSession();currentUser=data.session?data.session.user:null;return currentUser}
-async function loadAll(){const next={style:[],type:[],citation:[],library:[],pinpoint:[],document:[]};const size=1000;
+async function loadAll(){const next={style:[],type:[],citation:[],library:[],pinpoint:[],document:[],highlight:[]};const size=1000;
  for(let from=0;;from+=size){const{data,error}=await sb.from('records').select('kind,data').order('id').range(from,from+size-1);if(error)throw error;data.forEach(r=>{if(next[r.kind])next[r.kind].push(r.data)});if(data.length<size)break}
  KINDS.forEach(k=>S[k]=next[k]);sortAll();storeMode='db';storeNote=''}
 async function put(kind,item,opt={}){
@@ -36,8 +45,8 @@ async function put(kind,item,opt={}){
  return item}
 async function del(kind,id){S[kind]=S[kind].filter(x=>x.id!==id);const{error}=await sb.from('records').delete().eq('user_id',currentUser.id).eq('id',kind+'_'+id);if(error)toast('Could not delete. Check your connection and try again.',1)}
 async function signOut(){await sb.auth.signOut();location.reload()}
-function authView(onDone,compact){let mode='in',email='',pw='',msg='',bad=false;const root=h('div',{class:compact?'authwrap small-auth':'authwrap'});
- const draw=()=>{const go2=async e=>{e.preventDefault();msg='';const r=mode==='in'?await sb.auth.signInWithPassword({email:email.trim(),password:pw}):await sb.auth.signUp({email:email.trim(),password:pw});
+function authView(onDone,compact){let mode='in',email='',pw='',msg='',bad=false,stay=staySignedIn();const root=h('div',{class:compact?'authwrap small-auth':'authwrap'});
+ const draw=()=>{const go2=async e=>{e.preventDefault();msg='';setStaySignedIn(stay);const r=mode==='in'?await sb.auth.signInWithPassword({email:email.trim(),password:pw}):await sb.auth.signUp({email:email.trim(),password:pw});
     if(r.error){bad=true;msg=mode==='in'?'That email and password do not match. Check them and try again.':r.error.message;draw();return}
     if(!r.data.session){bad=false;msg='Check your email for a confirmation link, then sign in here.';mode='in';draw();return}
     currentUser=r.data.session.user;onDone()};
@@ -45,7 +54,7 @@ function authView(onDone,compact){let mode='in',email='',pw='',msg='',bad=false;
    msg&&h('div',{class:bad?'err':'banner'},msg),
    h('div',null,h('label',{class:'l',for:'auth-email'},'Email'),h('input',{class:'in',id:'auth-email',type:'email',required:true,autocomplete:'username',value:email,oninput:e=>email=e.target.value})),
    h('div',null,h('label',{class:'l',for:'auth-pw'},'Password'),h('input',{class:'in',id:'auth-pw',type:'password',required:true,minLength:8,autocomplete:mode==='in'?'current-password':'new-password',value:pw,oninput:e=>pw=e.target.value})),
-   h('button',{type:'submit',class:'btn pri w'},mode==='in'?'Sign In':'Create Account'),
+   h('label',{class:'row',style:'cursor:pointer;gap:8px'},h('input',{type:'checkbox',id:'auth-stay',checked:stay,onchange:e=>stay=e.target.checked}),'Stay logged in'),h('button',{type:'submit',class:'btn pri w'},mode==='in'?'Sign In':'Create Account'),
    h('button',{type:'button',class:'btn ghost w',onclick:()=>{mode=mode==='in'?'up':'in';msg='';draw()}},mode==='in'?'Create an account':'I already have an account')))};
  draw();return root}
 /* ---------- DOI lookup through Crossref ---------- */
@@ -162,6 +171,18 @@ T('SA Comp Commission Publication','OSCOLA',[['Author','',', '],['Title','',' ',
 T('Institutional Document (e.g. OECD)','OSCOLA',[['Author','',', '],['Title',"'","' "],['Additional Info','(',')']]),
 T('Institutional Report (e.g. OECD Recommendation)','MLA',[['Full Name of Institution','',', '],['Title of Publication','',' ',1],['Document Number','',' '],['Date','(adopted ',') '],['URL','<','>']])];
 const stamp=fields=>fields.map((f,i)=>({...f,id:Date.now().toString(36)+i+Math.random().toString(36).slice(2,5),infix:f.infix||'',order:i}));
+/* ---------- attached sources and highlights ---------- */
+const BUCKET='sources';
+const HL_COLORS={yellow:'#fde047',green:'#86efac',blue:'#93c5fd',pink:'#f9a8d4',orange:'#fdba74'};
+const hlOrder=(a,b)=>(a.page-b.page)||(((a.rects||[])[0]||{y:a.y||0}).y-((b.rects||[])[0]||{y:b.y||0}).y);
+const hlFor=cid=>S.highlight.filter(x=>x.citation_id===cid).sort(hlOrder);
+const pinsFor=cid=>hlFor(cid).filter(x=>(x.pinpoint||'').trim());
+const snippet=(s,n=60)=>{s=norm2(s);return s.length>n?s.slice(0,n-1).trim()+'…':s};
+const norm2=x=>String(x||'').replace(/\s+/g,' ').trim();
+const hlTitle=x=>x.text?snippet(x.text):x.comment?snippet(x.comment):(x.kind==='note'?'Note':'Area')+' on page '+(x.label||x.page);
+function siteUrl(){const u=(LEXCITR_CONFIG.SITE_URL||'').replace(/\/$/,'');if(u)return u;const p=location.pathname.replace(/[^/]*$/,'');return location.origin+p.replace(/\/$/,'')}
+async function deleteCitationEverywhere(c){for(const x of hlFor(c.id))await del('highlight',x.id);if(c.source&&c.source.path)sb.storage.from(BUCKET).remove([c.source.path]).catch(()=>{});await del('citation',c.id)}
+const readerUrl=(cid,hid)=>siteUrl()+'/#reader/'+encodeURIComponent(cid)+(hid?'/'+encodeURIComponent(hid):'');
 /* ---------- modal ---------- */
 const stack=[];
 function modal(title,build,{width=520,titleIcon}={}){const body=h('div',{class:'mb'}),foot=h('footer');

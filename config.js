@@ -2,5 +2,6 @@
 // The publishable (anon) key is designed to be public. Never put the service_role or secret key here.
 const LEXCITR_CONFIG={
   SUPABASE_URL:'https://mxwmjlnxaoqiwjjbggle.supabase.co',
-  SUPABASE_KEY:'sb_publishable_GCOZFiCKZh_pDsjojzUyhQ_MsPAWNv2'
+  SUPABASE_KEY:'sb_publishable_GCOZFiCKZh_pDsjojzUyhQ_MsPAWNv2',
+  SITE_URL:'https://normanjosh05-bit.github.io/lexcitr'
 };
