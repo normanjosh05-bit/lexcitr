@@ -387,3 +387,6 @@ input.in:focus,textarea.in:focus,select.in:focus{outline:0;border-color:var(--ac
 }
 .tp-cit .tag.p::before{content:'· ';color:var(--muted)}
 .ordiv{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:12px}.ordiv::before,.ordiv::after{content:'';flex:1;height:1px;background:var(--line)}
+.rd-mark.sel{outline:2px solid rgba(47,93,80,.75)}
+@keyframes rdflash{0%,100%{box-shadow:none}30%{box-shadow:0 0 0 6px rgba(201,168,106,.6)}}
+.tag{background:var(--accent-soft);color:var(--accent-fg)}.tag.p{background:var(--purple-soft);color:var(--purple-fg)}

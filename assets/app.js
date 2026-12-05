@@ -349,7 +349,7 @@ function sourcesPage(selId){const all=S.citation.filter(c=>c.source).sort((a,b)=
 
 async function start(){storeMode='loading';render();try{await loadAll();await seedNewAccount()}catch(e){storeMode='db';storeNote='Your citations could not be loaded. Check your connection and reload the page.'}if(storeMode==='loading')storeMode='db';if(!G.style)G.style=rememberedStyle();render()}
 
-window.addEventListener('focus',async()=>{if(!currentUser||storeMode==='loading')return;try{await loadAll();requestRender()}catch(e){}});
+let focusTimer=null;window.addEventListener('focus',()=>{clearTimeout(focusTimer);focusTimer=setTimeout(async()=>{if(!currentUser||storeMode==='loading'||document.querySelector('.overlay,.pop'))return;try{await loadAll();requestRender()}catch(e){}},600)});
 (async()=>{const app=document.getElementById('app');const back=await consumeAuthHash();route=normRoute((location.hash||'').slice(1));
  if(back&&back.type==='recovery'){app.replaceChildren(newPasswordView(start));return}
  const u=await getUser();if(u)start();else app.replaceChildren(authView(start,false,back&&back.error))})();

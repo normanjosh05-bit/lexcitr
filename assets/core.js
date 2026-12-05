@@ -171,7 +171,7 @@ function buildBibliography(list){
  Object.entries(groups).forEach(([g,a])=>{const l=g.toLowerCase();
   if(has(l,['eu primary law','eu treaty','eu secondary law','eu case law']))eu[g]=a;
   else if(has(l,['south african legislation','south african case law']))sa[g]=a;
-  else if(has(l,['unga','icj advisory','icj cases','icsid arbitration']))intl[g]=a;
+  else if(has(l,['unga','icj advisory','icj cases','icsid arbitration','treat','convention']))intl[g]=a;
   else if(has(l,['institutional document','commission document','commission decision']))inst[g]=a;
   else if(has(l,['authored book','contribution to edited book','edited book']))books[g]=a;
   else sec[g]=a});
