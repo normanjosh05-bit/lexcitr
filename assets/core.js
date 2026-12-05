@@ -50,7 +50,8 @@ const AUTH_ERR={'Invalid login credentials':'That email and password do not matc
 const authMsg=e=>AUTH_ERR[e&&e.message]||(e&&e.message)||'Something went wrong. Try again.';
 const pwField=(id,label,val,set,ac)=>h('div',null,h('label',{class:'l',for:id},label),h('input',{class:'in',id,type:'password',required:true,minLength:8,autocomplete:ac,value:val,oninput:e=>set(e.target.value)}),ac==='new-password'&&h('p',{class:'small muted',style:'margin-top:4px'},'At least 8 characters.'));
 function authView(onDone,compact,startMsg){let mode='in',email='',pw='',pw2='',msg=startMsg||'',bad=!!startMsg,stay=staySignedIn(),busy=false;const root=h('div',{class:compact?'authwrap small-auth':'authwrap'});
- const resetOn=!!LEXCITR_CONFIG.PASSWORD_RESET_EMAILS;
+ const resetOn=!!LEXCITR_CONFIG.PASSWORD_RESET_EMAILS,googleOn=!!LEXCITR_CONFIG.GOOGLE_SIGN_IN;
+ const google=async()=>{setStaySignedIn(stay);busy=true;draw();const r=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:siteUrl()+'/'}});if(r&&r.error){busy=false;bad=true;msg=authMsg(r.error);draw()}};
  const draw=()=>{const sub=async e=>{e.preventDefault();if(busy)return;msg='';bad=false;
    if(mode==='up'&&pw!==pw2){bad=true;msg='The two passwords do not match.';draw();return}
    busy=true;draw();setStaySignedIn(stay);let r;
@@ -64,6 +65,7 @@ function authView(onDone,compact,startMsg){let mode='in',email='',pw='',pw2='',m
   const title=mode==='in'?'Sign in to your citations':mode==='up'?'Create your account':'Reset your password';
   root.replaceChildren(h('form',{class:'card pad stack authcard',onsubmit:sub},h('div',{class:'stack t',style:'align-items:flex-start'},h('span',{style:'line-height:0',html:logoSvg(150,false)}),h('p',{class:'muted'},title)),
    msg&&h('div',{class:bad?'err':'banner'},msg),
+   googleOn&&mode!=='reset'&&(compact?h('p',{class:'small muted'},'Signed up with Google? On the website, open the account menu, choose Change password to set one, then sign in here with your email.'):[h('button',{type:'button',class:'btn w',disabled:busy,onclick:google},'Continue with Google'),h('div',{class:'ordiv'},h('span',null,'or with your email'))]),
    h('div',null,h('label',{class:'l',for:'auth-email'},'Email'),h('input',{class:'in',id:'auth-email',type:'email',required:true,autocomplete:'username',value:email,oninput:e=>email=e.target.value})),
    mode!=='reset'&&pwField('auth-pw','Password',pw,v=>pw=v,mode==='in'?'current-password':'new-password'),
    mode==='up'&&pwField('auth-pw2','Repeat password',pw2,v=>pw2=v,'new-password2'),

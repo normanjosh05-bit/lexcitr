@@ -386,3 +386,4 @@ input.in:focus,textarea.in:focus,select.in:focus{outline:0;border-color:var(--ac
  .ph1{font-size:26px}
 }
 .tp-cit .tag.p::before{content:'· ';color:var(--muted)}
+.ordiv{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:12px}.ordiv::before,.ordiv::after{content:'';flex:1;height:1px;background:var(--line)}
