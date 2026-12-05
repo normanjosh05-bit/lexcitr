@@ -3,5 +3,7 @@
 const LEXCITR_CONFIG={
   SUPABASE_URL:'https://mxwmjlnxaoqiwjjbggle.supabase.co',
   SUPABASE_KEY:'sb_publishable_GCOZFiCKZh_pDsjojzUyhQ_MsPAWNv2',
-  SITE_URL:'https://normanjosh05-bit.github.io/lexcitr'
+  SITE_URL:'https://normanjosh05-bit.github.io/lexcitr',
+  // Turn on (true) only after setting up your own email sender (custom SMTP) in Supabase.
+  PASSWORD_RESET_EMAILS:false
 };

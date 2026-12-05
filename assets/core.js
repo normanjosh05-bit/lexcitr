@@ -45,18 +45,52 @@ async function put(kind,item,opt={}){
  return item}
 async function del(kind,id){S[kind]=S[kind].filter(x=>x.id!==id);const{error}=await sb.from('records').delete().eq('user_id',currentUser.id).eq('id',kind+'_'+id);if(error)toast('Could not delete. Check your connection and try again.',1)}
 async function signOut(){await sb.auth.signOut();location.reload()}
-function authView(onDone,compact){let mode='in',email='',pw='',msg='',bad=false,stay=staySignedIn();const root=h('div',{class:compact?'authwrap small-auth':'authwrap'});
- const draw=()=>{const go2=async e=>{e.preventDefault();msg='';setStaySignedIn(stay);const r=mode==='in'?await sb.auth.signInWithPassword({email:email.trim(),password:pw}):await sb.auth.signUp({email:email.trim(),password:pw});
-    if(r.error){bad=true;msg=mode==='in'?'That email and password do not match. Check them and try again.':r.error.message;draw();return}
-    if(!r.data.session){bad=false;msg='Check your email for a confirmation link, then sign in here.';mode='in';draw();return}
-    currentUser=r.data.session.user;onDone()};
-  root.replaceChildren(h('form',{class:'card pad stack authcard',onsubmit:go2},h('div',{class:'stack t',style:'align-items:flex-start'},h('span',{style:'line-height:0',html:`<svg role="img" aria-label="LexCitr" width="150" height="50" viewBox="0 0 360 120"><rect width="360" height="120" rx="26" fill="#1F3B33"/><text x="168" y="84" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-size="68" font-weight="600" letter-spacing="-1" fill="#F7F4EE">LexCitr</text><text x="300" y="46" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-size="34" font-weight="600" fill="#C9A86A">1</text></svg>`}),h('p',{class:'small muted'},mode==='in'?'Sign in to your citations':'Create your account')),
+/* ---------- accounts ---------- */
+const AUTH_ERR={'Invalid login credentials':'That email and password do not match. Check them and try again.','User already registered':'An account with this email already exists. Sign in instead.','Signups not allowed for this instance':'New accounts are switched off at the moment.','Email rate limit exceeded':'Too many emails were sent in the last hour. Try again later.'};
+const authMsg=e=>AUTH_ERR[e&&e.message]||(e&&e.message)||'Something went wrong. Try again.';
+const pwField=(id,label,val,set,ac)=>h('div',null,h('label',{class:'l',for:id},label),h('input',{class:'in',id,type:'password',required:true,minLength:8,autocomplete:ac,value:val,oninput:e=>set(e.target.value)}),ac==='new-password'&&h('p',{class:'small muted',style:'margin-top:4px'},'At least 8 characters.'));
+function authView(onDone,compact,startMsg){let mode='in',email='',pw='',pw2='',msg=startMsg||'',bad=!!startMsg,stay=staySignedIn(),busy=false;const root=h('div',{class:compact?'authwrap small-auth':'authwrap'});
+ const resetOn=!!LEXCITR_CONFIG.PASSWORD_RESET_EMAILS;
+ const draw=()=>{const sub=async e=>{e.preventDefault();if(busy)return;msg='';bad=false;
+   if(mode==='up'&&pw!==pw2){bad=true;msg='The two passwords do not match.';draw();return}
+   busy=true;draw();setStaySignedIn(stay);let r;
+   try{if(mode==='in')r=await sb.auth.signInWithPassword({email:email.trim(),password:pw});
+    else if(mode==='up')r=await sb.auth.signUp({email:email.trim(),password:pw,options:{emailRedirectTo:siteUrl()+'/'}});
+    else{r=await sb.auth.resetPasswordForEmail(email.trim(),{redirectTo:siteUrl()+'/'});busy=false;if(r.error){bad=true;msg=authMsg(r.error)}else{msg='If an account uses this email, a link to set a new password is on its way. Check your inbox and spam folder.';mode='in'}draw();return}}
+   catch(x){r={error:x}}busy=false;
+   if(r.error){bad=true;msg=authMsg(r.error);draw();return}
+   if(!r.data.session){msg='Check your email for a confirmation link, then sign in here.';mode='in';draw();return}
+   currentUser=r.data.session.user;onDone()};
+  const title=mode==='in'?'Sign in to your citations':mode==='up'?'Create your account':'Reset your password';
+  root.replaceChildren(h('form',{class:'card pad stack authcard',onsubmit:sub},h('div',{class:'stack t',style:'align-items:flex-start'},h('span',{style:'line-height:0',html:logoSvg(150,false)}),h('p',{class:'muted'},title)),
    msg&&h('div',{class:bad?'err':'banner'},msg),
    h('div',null,h('label',{class:'l',for:'auth-email'},'Email'),h('input',{class:'in',id:'auth-email',type:'email',required:true,autocomplete:'username',value:email,oninput:e=>email=e.target.value})),
-   h('div',null,h('label',{class:'l',for:'auth-pw'},'Password'),h('input',{class:'in',id:'auth-pw',type:'password',required:true,minLength:8,autocomplete:mode==='in'?'current-password':'new-password',value:pw,oninput:e=>pw=e.target.value})),
-   h('label',{class:'row',style:'cursor:pointer;gap:8px'},h('input',{type:'checkbox',id:'auth-stay',checked:stay,onchange:e=>stay=e.target.checked}),'Stay logged in'),h('button',{type:'submit',class:'btn pri w'},mode==='in'?'Sign In':'Create Account'),
-   h('button',{type:'button',class:'btn ghost w',onclick:()=>{mode=mode==='in'?'up':'in';msg='';draw()}},mode==='in'?'Create an account':'I already have an account')))};
+   mode!=='reset'&&pwField('auth-pw','Password',pw,v=>pw=v,mode==='in'?'current-password':'new-password'),
+   mode==='up'&&pwField('auth-pw2','Repeat password',pw2,v=>pw2=v,'new-password2'),
+   mode!=='reset'&&h('label',{class:'row',style:'cursor:pointer;gap:8px'},h('input',{type:'checkbox',id:'auth-stay',checked:stay,onchange:e=>stay=e.target.checked}),'Stay logged in'),
+   h('button',{type:'submit',class:'btn pri w',disabled:busy},busy?'One moment…':mode==='in'?'Sign In':mode==='up'?'Create Account':'Send reset link'),
+   mode==='up'&&h('p',{class:'small muted'},'Your account starts with the standard source types, ready to use. Your citations are private to you.'),
+   h('div',{class:'row wrap between'},h('button',{type:'button',class:'btn ghost sm',onclick:()=>{mode=mode==='in'?'up':'in';msg='';draw()}},mode==='in'?'Create an account':'I already have an account'),
+    mode==='in'&&resetOn&&h('button',{type:'button',class:'btn ghost sm',onclick:()=>{mode='reset';msg='';draw()}},'Forgot password?'))))};
  draw();return root}
+function newPasswordView(onDone,inModal){let pw='',pw2='',msg='',busy=false;const root=h('div',{class:inModal?'':'authwrap'});
+ const draw=()=>{const sub=async e=>{e.preventDefault();if(pw!==pw2){msg='The two passwords do not match.';draw();return}busy=true;draw();const r=await sb.auth.updateUser({password:pw});busy=false;if(r.error){msg=authMsg(r.error);draw();return}toast('Password changed');onDone()};
+  root.replaceChildren(h('form',{class:inModal?'stack':'card pad stack authcard',onsubmit:sub},!inModal&&h('div',{class:'stack t',style:'align-items:flex-start'},h('span',{style:'line-height:0',html:logoSvg(150,false)}),h('p',{class:'muted'},'Choose a new password')),
+   msg&&h('div',{class:'err'},msg),pwField('np-1','New password',pw,v=>pw=v,'new-password'),pwField('np-2','Repeat new password',pw2,v=>pw2=v,'new-password2'),
+   h('button',{type:'submit',class:'btn pri w',disabled:busy},busy?'One moment…':'Save new password')))};draw();return root}
+function changePassword(){modal('Change password',(b,f,close)=>{b.append(newPasswordView(close,true))},{width:420})}
+/* links from emails (confirm account, reset password) come back with the session in the address */
+async function consumeAuthHash(){const hs=location.hash||'';if(!/access_token=|error_description=/.test(hs))return null;const q=new URLSearchParams(hs.replace(/^#/,''));
+ try{history.replaceState(null,'',location.pathname+location.search)}catch(e){location.hash=''}
+ if(q.get('error_description'))return{error:q.get('error_code')==='otp_expired'?'That link has expired. Request a new one.':q.get('error_description').replace(/\+/g,' ')};
+ const r=await sb.auth.setSession({access_token:q.get('access_token'),refresh_token:q.get('refresh_token')});if(r.error)return{error:authMsg(r.error)};currentUser=r.data.session&&r.data.session.user;return{type:q.get('type')}}
+/* a new, empty account receives the owner's citation styles and source types once */
+async function seedNewAccount(){if(!currentUser||S.style.length||S.type.length||S.citation.length)return false;const md=currentUser.user_metadata||{};if(md.lexcitr_seeded)return false;
+ const{data,error}=await sb.rpc('lexcitr_starter');if(error){console.warn('starter types not available',error);return false}
+ const rows=(data||[]).filter(r=>r.kind==='style'||r.kind==='type').map(r=>({user_id:currentUser.id,id:r.kind+'_'+r.data.id,kind:r.kind,data:r.data,updated_at:new Date().toISOString()}));
+ if(rows.length){const{error:e2}=await sb.from('records').upsert(rows,{onConflict:'user_id,id'});if(e2){console.warn(e2);return false}rows.forEach(r=>S[r.kind].push(r.data));sortAll()}
+ try{const u=await sb.auth.updateUser({data:{lexcitr_seeded:true}});if(u.data&&u.data.user)currentUser=u.data.user}catch(e){}
+ const n=rows.filter(r=>r.kind==='type').length;if(n)toast(`Your account is ready with ${n} source types.`);return n>0}
 /* ---------- DOI lookup through Crossref ---------- */
 async function crossrefLookup(doi,type){const clean=doi.trim().replace(/^https?:\/\/(dx\.)?doi\.org\//i,'').replace(/^doi:\s*/i,'');
  const res=await fetch('https://api.crossref.org/works/'+encodeURIComponent(clean));if(!res.ok)throw new Error('notfound');const m=(await res.json()).message;

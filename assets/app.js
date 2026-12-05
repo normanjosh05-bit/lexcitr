@@ -211,7 +211,7 @@ function pageFor(r){
 
 /* ---------- shell: header, sidebar, main ---------- */
 function accountMenu(){const w=h('span',{class:'popwrap'});const who=(currentUser&&currentUser.email)||'';
- const b=h('button',{type:'button',class:'avatar','aria-label':'Account','aria-haspopup':'menu',onclick:()=>{const open=w.querySelector('.pop');if(open){open.remove();return}w.append(h('div',{class:'pop',role:'menu'},h('div',{class:'small muted',style:'padding:8px 10px;overflow-wrap:anywhere'},who),h('button',{type:'button',role:'menuitem',onclick:backupDialog},'Back up or restore'),h('button',{type:'button',role:'menuitem',onclick:signOut},'Log out')))}},(who[0]||'?').toUpperCase());
+ const b=h('button',{type:'button',class:'avatar','aria-label':'Account','aria-haspopup':'menu',onclick:()=>{const open=w.querySelector('.pop');if(open){open.remove();return}w.append(h('div',{class:'pop',role:'menu'},h('div',{class:'small muted',style:'padding:8px 10px;overflow-wrap:anywhere'},who),h('button',{type:'button',role:'menuitem',onclick:changePassword},'Change password'),h('button',{type:'button',role:'menuitem',onclick:backupDialog},'Back up or restore'),h('button',{type:'button',role:'menuitem',onclick:signOut},'Log out')))}},(who[0]||'?').toUpperCase());
  w.append(b);return w}
 function shell(view,active){
  const search=h('input',{id:'app-search',type:'search',placeholder:`Search ${S.citation.length} citations, highlights and comments`,'aria-label':'Search citations, highlights and comments',value:G.q,
@@ -347,7 +347,9 @@ function sourcesPage(selId){const all=S.citation.filter(c=>c.source).sort((a,b)=
   [h('div',{class:'chips2'},chip('all','All'),chip('cited','Cited in Word'),chip('uncited','Not cited yet'),chip('hl','Has highlights')),
    h('div',{class:'ssplit'},h('div',{class:'stack t slistcol'},list.length?list.map(row):h('p',{class:'muted'},'No PDFs match this filter.')),sel&&detail(sel))])}
 
-async function start(){storeMode='loading';render();try{await loadAll()}catch(e){storeMode='db';storeNote='Your citations could not be loaded. Check your connection and reload the page.'}if(storeMode==='loading')storeMode='db';if(!G.style)G.style=rememberedStyle();render()}
+async function start(){storeMode='loading';render();try{await loadAll();await seedNewAccount()}catch(e){storeMode='db';storeNote='Your citations could not be loaded. Check your connection and reload the page.'}if(storeMode==='loading')storeMode='db';if(!G.style)G.style=rememberedStyle();render()}
 
 window.addEventListener('focus',async()=>{if(!currentUser||storeMode==='loading')return;try{await loadAll();requestRender()}catch(e){}});
-(async()=>{const u=await getUser();if(u)start();else document.getElementById('app').replaceChildren(authView(start))})();
+(async()=>{const app=document.getElementById('app');const back=await consumeAuthHash();route=normRoute((location.hash||'').slice(1));
+ if(back&&back.type==='recovery'){app.replaceChildren(newPasswordView(start));return}
+ const u=await getUser();if(u)start();else app.replaceChildren(authView(start,false,back&&back.error))})();
