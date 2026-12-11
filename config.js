@@ -7,5 +7,5 @@ const LEXCITR_CONFIG={
   // Turn on (true) only after setting up your own email sender (custom SMTP) in Supabase.
   PASSWORD_RESET_EMAILS:false,
   // Turn on (true) after adding Google as a sign-in provider in Supabase.
-  GOOGLE_SIGN_IN:false
+  GOOGLE_SIGN_IN:true
 };
